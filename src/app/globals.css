@@ -1,38 +1,40 @@
 @import "tailwindcss";
 
+/* Google Fonts fallback (primary loading via next/font/google in layout.tsx) */
+@import url("https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@500;600&family=Manrope:wght@400;600&display=swap");
+
+/* ── Design System: "Proprietary Distinction" ──────────────────────── */
+
 @theme inline {
-  /* Gold palette */
-  --color-gold-50: #FDF9F0;
-  --color-gold-100: #FAF0D8;
-  --color-gold-200: #F5E0B0;
-  --color-gold-300: #EFCF88;
-  --color-gold-400: #E8BC5E;
-  --color-gold-500: #D4A543;
-  --color-gold-600: #B8892E;
-  --color-gold-700: #8F6B24;
-  --color-gold-800: #6B501C;
-  --color-gold-900: #4A3714;
+  /* Core palette */
+  --color-black: #111111;
+  --color-ivory: #FAF9F6;
+  --color-ivory-dim: #F4F3F0;
+  --color-ivory-mid: #EFEEEB;
+  --color-ivory-high: #E9E8E5;
+  --color-ivory-max: #E3E2DF;
 
-  /* Navy palette */
-  --color-navy-50: #EEF1F6;
-  --color-navy-100: #D5DBEA;
-  --color-navy-200: #ABB7D5;
-  --color-navy-300: #8193BF;
-  --color-navy-400: #5770AA;
-  --color-navy-500: #3D5692;
-  --color-navy-600: #2F4375;
-  --color-navy-700: #233359;
-  --color-navy-800: #182340;
-  --color-navy-900: #0F1729;
-  --color-navy-950: #080C16;
+  /* Accent — Champagne Gold (use sparingly) */
+  --color-gold: #C8A96B;
+  --color-gold-light: #FFDEA0;
+  --color-gold-dim: #E3C282;
 
-  /* Accent colors */
-  --color-cream: #FAF8F5;
-  --color-charcoal: #2D2D2D;
+  /* Neutral */
+  --color-warm-grey: #7A7A7A;
+  --color-outline: #747878;
+  --color-outline-light: #C4C7C7;
+
+  /* Semantic surface */
+  --color-surface: #FAF9F6;
+  --color-on-surface: #1A1C1A;
+  --color-on-surface-variant: #444748;
+
+  /* Error */
+  --color-error: #BA1A1A;
 
   /* Typography */
-  --font-heading: Georgia, "Times New Roman", Times, serif;
-  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-heading: "Hanken Grotesk", system-ui, sans-serif;
+  --font-body: "Manrope", system-ui, sans-serif;
 }
 
 /* ── Base Styles ───────────────────────────────────────────────────── */
@@ -45,30 +47,57 @@ html {
 
 body {
   font-family: var(--font-body);
-  background-color: var(--color-cream);
-  color: var(--color-charcoal);
-  line-height: 1.7;
-  letter-spacing: -0.01em;
+  background-color: var(--color-ivory);
+  color: var(--color-on-surface);
+  font-size: 16px;
+  line-height: 24px;
+  font-weight: 400;
 }
 
 h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-heading);
-  color: var(--color-navy-900);
-  line-height: 1.2;
+  color: var(--color-black);
   letter-spacing: -0.02em;
-  font-weight: 700;
+  font-weight: 500;
 }
 
 h1 {
-  font-size: clamp(2.25rem, 5vw, 3.75rem);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);   /* up to 72px */
+  line-height: 1.11;                         /* ~80px at 72px */
+  letter-spacing: -0.04em;
+  font-weight: 600;
 }
 
 h2 {
-  font-size: clamp(1.75rem, 4vw, 2.75rem);
+  font-size: clamp(2rem, 4vw, 3rem);        /* up to 48px */
+  line-height: 1.167;                        /* ~56px at 48px */
+  letter-spacing: -0.03em;
+  font-weight: 600;
 }
 
 h3 {
-  font-size: clamp(1.25rem, 3vw, 1.75rem);
+  font-size: clamp(1.5rem, 3vw, 2rem);      /* up to 32px */
+  line-height: 1.25;                         /* ~40px at 32px */
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+h4 {
+  font-size: 1.25rem;                        /* 20px */
+  line-height: 1.4;                          /* 28px */
+  font-weight: 500;
+}
+
+h5 {
+  font-size: 1.125rem;
+  line-height: 1.4;
+  font-weight: 500;
+}
+
+h6 {
+  font-size: 1rem;
+  line-height: 1.5;
+  font-weight: 500;
 }
 
 p {
@@ -80,50 +109,143 @@ a {
 }
 
 ::selection {
-  background-color: var(--color-gold-200);
-  color: var(--color-navy-900);
+  background-color: var(--color-gold-light);
+  color: var(--color-black);
 }
 
-/* ── Utility Classes ───────────────────────────────────────────────── */
+/* ── Typography Scale (Stitch) ────────────────────────────────────── */
+
+.text-display-xl {
+  font-family: var(--font-heading);
+  font-size: 4.5rem;     /* 72px */
+  line-height: 5rem;      /* 80px */
+  letter-spacing: -0.04em;
+  font-weight: 600;
+}
+
+.text-display-lg {
+  font-family: var(--font-heading);
+  font-size: 3rem;        /* 48px */
+  line-height: 3.5rem;    /* 56px */
+  letter-spacing: -0.03em;
+  font-weight: 600;
+}
+
+.text-headline-lg {
+  font-family: var(--font-heading);
+  font-size: 2rem;        /* 32px */
+  line-height: 2.5rem;    /* 40px */
+  letter-spacing: -0.02em;
+  font-weight: 500;
+}
+
+.text-title-md {
+  font-family: var(--font-heading);
+  font-size: 1.25rem;     /* 20px */
+  line-height: 1.75rem;   /* 28px */
+  font-weight: 500;
+}
+
+.text-body-lg {
+  font-family: var(--font-body);
+  font-size: 1.125rem;    /* 18px */
+  line-height: 1.75rem;   /* 28px */
+  font-weight: 400;
+}
+
+.text-body-md {
+  font-family: var(--font-body);
+  font-size: 1rem;        /* 16px */
+  line-height: 1.5rem;    /* 24px */
+  font-weight: 400;
+}
+
+.text-label-sm {
+  font-family: var(--font-body);
+  font-size: 0.75rem;     /* 12px */
+  line-height: 1rem;      /* 16px */
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+/* ── Utility Classes ──────────────────────────────────────────────── */
 
 .text-gradient {
-  background: linear-gradient(135deg, var(--color-gold-500) 0%, var(--color-gold-300) 50%, var(--color-gold-600) 100%);
+  background: linear-gradient(135deg, var(--color-gold) 0%, var(--color-gold-light) 50%, var(--color-gold-dim) 100%);
   -webkit-background-clip: text;
   background-clip: text;
   -webkit-text-fill-color: transparent;
 }
 
 .premium-shadow {
-  box-shadow:
-    0 1px 2px rgba(15, 23, 41, 0.04),
-    0 4px 8px rgba(15, 23, 41, 0.04),
-    0 12px 24px rgba(15, 23, 41, 0.06),
-    0 24px 48px rgba(15, 23, 41, 0.04);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
 }
 
 .glass-card {
-  background: rgba(255, 255, 255, 0.72);
-  backdrop-filter: blur(16px) saturate(180%);
-  -webkit-backdrop-filter: blur(16px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.5);
-  border-radius: 1rem;
+  background: rgba(255, 255, 255, 0.80);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 1);
+  border-radius: 1.5rem;
 }
 
-/* ── Scrollbar Styling ─────────────────────────────────────────────── */
+.glass-nav {
+  background: rgba(255, 255, 255, 0.70);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+}
+
+.section-gap {
+  padding-top: 120px;
+  padding-bottom: 120px;
+}
+
+.container-luxury {
+  max-width: 1440px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: 80px;
+  padding-right: 80px;
+}
+
+@media (max-width: 1024px) {
+  .container-luxury {
+    padding-left: 40px;
+    padding-right: 40px;
+  }
+  .section-gap {
+    padding-top: 80px;
+    padding-bottom: 80px;
+  }
+}
+
+@media (max-width: 640px) {
+  .container-luxury {
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+  .section-gap {
+    padding-top: 60px;
+    padding-bottom: 60px;
+  }
+}
+
+/* ── Scrollbar Styling ────────────────────────────────────────────── */
 
 ::-webkit-scrollbar {
   width: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--color-cream);
+  background: var(--color-ivory-dim);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--color-navy-200);
+  background: var(--color-outline-light);
   border-radius: 9999px;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--color-navy-400);
+  background: var(--color-warm-grey);
 }

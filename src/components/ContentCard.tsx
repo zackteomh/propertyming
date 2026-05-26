@@ -29,9 +29,9 @@ export default function ContentCard({
       transition={{ duration: 0.25, ease: "easeOut" }}
     >
       <Link href={href} className="block h-full group">
-        <div className="h-full bg-white rounded-xl premium-shadow overflow-hidden">
+        <div className="h-full bg-white rounded-xl shadow-[0_20px_40px_rgba(0,0,0,0.04)] overflow-hidden">
           {/* Image with hover zoom */}
-          <div className="relative h-52 w-full overflow-hidden">
+          <div className="relative aspect-[16/9] w-full overflow-hidden rounded-xl">
             <Image
               src={image}
               alt={title}
@@ -44,24 +44,24 @@ export default function ContentCard({
           {/* Content */}
           <div className="p-6">
             {/* Category badge */}
-            <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-700 bg-gold-50 rounded-full mb-3">
+            <span className="text-[12px] font-semibold tracking-[0.1em] uppercase text-gold font-body">
               {category}
             </span>
 
-            <h3 className="font-heading text-navy-900 mb-2 line-clamp-2">
+            <h3 className="font-heading text-[20px] font-semibold text-on-surface mt-2 mb-2 line-clamp-2">
               {title}
             </h3>
 
-            <p className="text-sm text-charcoal/60 mb-4 line-clamp-3 leading-relaxed">
+            <p className="text-on-surface-variant text-base leading-relaxed font-body mb-4 line-clamp-2">
               {excerpt}
             </p>
 
             {/* Date and read time */}
-            <div className="flex items-center gap-3 text-xs text-charcoal/50">
+            <div className="flex items-center gap-3 text-sm text-warm-grey font-body">
               <time>{date}</time>
               {readTime && (
                 <>
-                  <span className="w-1 h-1 rounded-full bg-charcoal/30" />
+                  <span className="w-1 h-1 rounded-full bg-warm-grey/40" />
                   <span>{readTime}</span>
                 </>
               )}

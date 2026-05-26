@@ -54,13 +54,13 @@ export default function FreePropertyReviewPage() {
       {/* ── Hero Area ─────────────────────────────────────────────── */}
       <section className="bg-navy-900 py-20 px-6">
         <div className="max-w-4xl mx-auto text-center">
-          <AnimatedReveal direction="up" duration={0.8}>
+          <AnimatedReveal direction="up">
             <div className="w-12 h-1 bg-gold-500 rounded-full mx-auto mb-6" />
             <h1 className="font-heading text-white mb-6 leading-tight">
               Get Your Free Property Review
             </h1>
           </AnimatedReveal>
-          <AnimatedReveal direction="up" delay={0.15} duration={0.8}>
+          <AnimatedReveal direction="up" delay={0.15}>
             <p className="text-xl text-white/80 max-w-2xl mx-auto leading-relaxed">
               Understand your property&apos;s current market position and potential
             </p>

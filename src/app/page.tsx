@@ -41,19 +41,19 @@ const testimonials = [
     quote:
       "Ming helped us navigate the entire upgrading process from our HDB to a private condo. His market knowledge and attention to detail gave us the confidence to make one of the biggest financial decisions of our lives.",
     name: "David & Sarah L.", // placeholder name
-    title: "HDB Upgraders, Bishan", // placeholder
+    role: "HDB Upgraders, Bishan", // placeholder
   },
   {
     quote:
       "As a first-time buyer, I felt overwhelmed by the options. Ming broke everything down clearly, from grant eligibility to loan structuring, and helped me find a home within my budget that I truly love.",
     name: "Rachel T.", // placeholder name
-    title: "First-Time Buyer, Punggol", // placeholder
+    role: "First-Time Buyer, Punggol", // placeholder
   },
   {
     quote:
       "I was looking for a solid investment property with good rental yield. Ming's data-driven approach and deep understanding of district-level trends made the decision much easier. Highly recommended.",
     name: "James K.", // placeholder name
-    title: "Property Investor", // placeholder
+    role: "Property Investor", // placeholder
   },
 ];
 
@@ -69,7 +69,6 @@ export default function HomePage() {
         ctaText="Get in Touch"
         ctaHref="/contact"
         backgroundImage="https://images.unsplash.com/photo-1525625293386-3f8f99389edd?w=1920&q=80"
-        overlayOpacity={0.55}
       />
 
       {/* ── Services ─────────────────────────────────────────────── */}
@@ -79,7 +78,6 @@ export default function HomePage() {
             <SectionHeading
               title="Our Services"
               subtitle="Comprehensive property guidance tailored to every stage of your property journey."
-              accentLine
             />
           </AnimatedReveal>
 
@@ -138,7 +136,6 @@ export default function HomePage() {
             <SectionHeading
               title="Featured Success Stories"
               subtitle="See how we have helped clients achieve their property goals."
-              accentLine
             />
           </AnimatedReveal>
 
@@ -167,7 +164,6 @@ export default function HomePage() {
             <SectionHeading
               title="What Our Clients Say"
               subtitle="Hear from homeowners and investors who trusted us with their property journey."
-              accentLine
             />
           </AnimatedReveal>
 
@@ -178,7 +174,7 @@ export default function HomePage() {
                 <TestimonialCard
                   quote={testimonial.quote}
                   name={testimonial.name}
-                  title={testimonial.title}
+                  role={testimonial.role}
                 />
               </AnimatedReveal>
             ))}
@@ -193,7 +189,7 @@ export default function HomePage() {
           subtitle="Whether you are buying your first home, upgrading, or investing, we are here to help you make a well-informed decision."
           primaryCTA={{ text: "Book a Consultation", href: "/contact" }}
           secondaryCTA={{ text: "Explore Services", href: "/services/asset-progression" }}
-          variant="gold"
+          variant="dark"
         />
       </AnimatedReveal>
     </>

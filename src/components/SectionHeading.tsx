@@ -2,25 +2,30 @@ interface SectionHeadingProps {
   title: string;
   subtitle?: string;
   alignment?: "left" | "center";
-  accentLine?: boolean;
+  label?: string;
 }
 
 export default function SectionHeading({
   title,
   subtitle,
   alignment = "center",
-  accentLine = false,
+  label,
 }: SectionHeadingProps) {
-  const alignClass = alignment === "center" ? "text-center items-center" : "text-left items-start";
+  const alignClass =
+    alignment === "center" ? "text-center items-center" : "text-left items-start";
 
   return (
     <div className={`flex flex-col ${alignClass} mb-12`}>
-      {accentLine && (
-        <div className="w-12 h-1 bg-gold-500 rounded-full mb-6" />
+      {label && (
+        <span className="text-[12px] font-semibold tracking-[0.1em] uppercase text-warm-grey font-body mb-4">
+          {label}
+        </span>
       )}
-      <h2 className="font-heading text-navy-900">{title}</h2>
+      <h2 className="font-heading text-[32px] leading-tight font-semibold text-on-surface">
+        {title}
+      </h2>
       {subtitle && (
-        <p className="mt-4 text-lg text-charcoal/70 max-w-2xl">
+        <p className="mt-4 text-[18px] leading-relaxed font-body text-on-surface-variant max-w-2xl">
           {subtitle}
         </p>
       )}

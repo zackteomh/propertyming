@@ -48,7 +48,7 @@ export default async function SuccessStoryDetailPage({
         <div className="absolute top-0 right-0 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <AnimatedReveal direction="up" duration={0.8}>
+          <AnimatedReveal direction="up">
             <span className="inline-block px-4 py-1.5 text-xs font-semibold uppercase tracking-wider text-gold-300 bg-gold-500/10 border border-gold-500/20 rounded-full mb-6">
               {story.category}
             </span>
@@ -181,7 +181,7 @@ export default async function SuccessStoryDetailPage({
 
           {/* Back link */}
           <div className="flex flex-col sm:flex-row items-center gap-4">
-            <PremiumButton href="/success-stories" variant="outline" size="md">
+            <PremiumButton href="/success-stories" variant="secondary" size="md">
               View All Success Stories
             </PremiumButton>
             <PremiumButton href="/contact" variant="primary" size="md">
@@ -197,7 +197,7 @@ export default async function SuccessStoryDetailPage({
           title="Ready to Write Your Own Success Story?"
           subtitle="Get in touch for a no-obligation consultation. We will help you explore your options and map out a clear plan."
           primaryCTA={{ text: "Book a Consultation", href: "/contact" }}
-          variant="navy"
+          variant="dark"
         />
       </AnimatedReveal>
     </>

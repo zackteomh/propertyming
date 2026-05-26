@@ -21,14 +21,14 @@ export default function SuccessStoriesPage() {
         <div className="absolute bottom-0 left-0 w-72 h-72 bg-gold-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <AnimatedReveal direction="up" duration={0.8}>
+          <AnimatedReveal direction="up">
             <div className="w-12 h-1 bg-gold-500 rounded-full mx-auto mb-6" />
             <h1 className="font-heading text-white mb-6 leading-tight">
               Client Success Stories
             </h1>
           </AnimatedReveal>
 
-          <AnimatedReveal direction="up" delay={0.2} duration={0.8}>
+          <AnimatedReveal direction="up" delay={0.2}>
             <p className="text-xl md:text-2xl text-white/75 max-w-2xl mx-auto font-body leading-relaxed">
               Real outcomes from real clients. Every property journey is unique
               — here is how we have helped homeowners and investors achieve
@@ -45,7 +45,6 @@ export default function SuccessStoriesPage() {
             <SectionHeading
               title="Our Track Record"
               subtitle="Browse through selected case studies showcasing different property scenarios and strategies."
-              accentLine
             />
           </AnimatedReveal>
 
@@ -85,7 +84,7 @@ export default function SuccessStoriesPage() {
           subtitle="Whether you are a first-time buyer, upgrader, or seasoned investor, let us help you write the next chapter of your property journey."
           primaryCTA={{ text: "Book a Consultation", href: "/contact" }}
           secondaryCTA={{ text: "Explore Services", href: "/services/asset-progression" }}
-          variant="gold"
+          variant="dark"
         />
       </AnimatedReveal>
     </>

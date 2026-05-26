@@ -22,7 +22,6 @@ export default function Header() {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  // Prevent body scroll when mobile nav is open
   useEffect(() => {
     if (mobileOpen) {
       document.body.style.overflow = "hidden";
@@ -51,23 +50,17 @@ export default function Header() {
   return (
     <>
       <header
-        className={`sticky top-0 z-50 transition-all duration-300 ${
-          scrolled
-            ? "bg-white/95 backdrop-blur-md shadow-[0_1px_3px_rgba(15,23,41,0.08)]"
-            : "bg-white border-b border-navy-100/60"
+        className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 bg-white/70 backdrop-blur-[24px] border-b border-white/50 ${
+          scrolled ? "shadow-[0_1px_3px_rgba(0,0,0,0.04)]" : ""
         }`}
       >
-        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="max-w-[1440px] mx-auto px-5 lg:px-20">
           <div className="flex h-[72px] items-center justify-between">
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-0 group">
-              <span className="font-heading text-[1.4rem] font-bold tracking-tight text-navy-900">
-                Property
+            <Link href="/" className="flex items-center group">
+              <span className="font-heading text-[1.4rem] font-bold tracking-tight text-on-surface">
+                PropertyMing
               </span>
-              <span className="font-heading text-[1.4rem] font-bold tracking-tight text-navy-900">
-                Ming
-              </span>
-              <span className="ml-0.5 inline-block h-[7px] w-[7px] rounded-full bg-gold-500 group-hover:bg-gold-400 transition-colors duration-200 translate-y-[2px]" />
             </Link>
 
             {/* Desktop Navigation */}
@@ -83,11 +76,11 @@ export default function Header() {
                     >
                       <Link
                         href={item.href}
-                        className="flex items-center gap-1 px-4 py-2 text-[0.925rem] font-medium text-navy-700 hover:text-navy-900 transition-colors duration-200 rounded-lg hover:bg-navy-50/60"
+                        className="flex items-center gap-1 px-4 py-2 text-[0.925rem] font-medium font-body text-on-surface opacity-80 hover:opacity-100 transition-opacity duration-200"
                       >
                         {item.label}
                         <svg
-                          className={`w-3.5 h-3.5 text-navy-400 transition-transform duration-200 ${
+                          className={`w-3.5 h-3.5 text-warm-grey transition-transform duration-200 ${
                             dropdownOpen ? "rotate-180" : ""
                           }`}
                           fill="none"
@@ -115,17 +108,14 @@ export default function Header() {
                             }}
                             className="absolute left-1/2 -translate-x-1/2 top-full pt-2"
                           >
-                            <div className="w-[260px] rounded-xl bg-white premium-shadow border border-navy-100/40 p-2">
+                            <div className="w-[260px] rounded-xl bg-white/80 backdrop-blur-[20px] border border-white/50 shadow-[0_20px_40px_rgba(0,0,0,0.04)] p-2">
                               {item.children.map((child) => (
                                 <Link
                                   key={child.href}
                                   href={child.href}
-                                  className="group/item flex items-center gap-3 rounded-lg px-3 py-2.5 text-[0.9rem] text-navy-700 hover:text-navy-900 hover:bg-cream transition-all duration-200"
+                                  className="block rounded-lg px-3 py-2.5 text-[0.9rem] font-body text-on-surface-variant hover:text-on-surface hover:bg-ivory-dim transition-all duration-200"
                                 >
-                                  <span className="h-5 w-[3px] rounded-full bg-transparent group-hover/item:bg-gold-500 transition-colors duration-200 shrink-0" />
-                                  <span className="font-medium">
-                                    {child.label}
-                                  </span>
+                                  {child.label}
                                 </Link>
                               ))}
                             </div>
@@ -140,7 +130,7 @@ export default function Header() {
                   <Link
                     key={item.label}
                     href={item.href}
-                    className="px-4 py-2 text-[0.925rem] font-medium text-navy-700 hover:text-navy-900 transition-colors duration-200 rounded-lg hover:bg-navy-50/60"
+                    className="px-4 py-2 text-[0.925rem] font-medium font-body text-on-surface opacity-80 hover:opacity-100 transition-opacity duration-200"
                   >
                     {item.label}
                   </Link>
@@ -159,7 +149,7 @@ export default function Header() {
               {/* Mobile hamburger */}
               <button
                 onClick={() => setMobileOpen(true)}
-                className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg text-navy-700 hover:bg-navy-50 transition-colors duration-200"
+                className="lg:hidden flex items-center justify-center w-10 h-10 rounded-lg text-on-surface opacity-80 hover:opacity-100 transition-opacity duration-200"
                 aria-label="Open menu"
               >
                 <svg

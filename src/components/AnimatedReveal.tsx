@@ -8,7 +8,6 @@ interface AnimatedRevealProps {
   className?: string;
   direction?: "up" | "left" | "right";
   delay?: number;
-  duration?: number;
 }
 
 const directionOffset = {
@@ -22,10 +21,9 @@ export default function AnimatedReveal({
   className,
   direction = "up",
   delay = 0,
-  duration = 0.6,
 }: AnimatedRevealProps) {
   const ref = useRef<HTMLDivElement>(null);
-  const isInView = useInView(ref, { once: true, margin: "-60px" });
+  const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   const offset = directionOffset[direction];
 
@@ -35,7 +33,7 @@ export default function AnimatedReveal({
       className={className}
       initial={{ opacity: 0, x: offset.x, y: offset.y }}
       animate={isInView ? { opacity: 1, x: 0, y: 0 } : undefined}
-      transition={{ duration, delay, ease: [0.25, 0.1, 0.25, 1] }}
+      transition={{ duration: 0.6, delay, ease: [0.25, 0.4, 0, 1] }}
     >
       {children}
     </motion.div>

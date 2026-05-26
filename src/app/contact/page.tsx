@@ -95,7 +95,6 @@ export default function ContactPage() {
               <SectionHeading
                 title="Get in Touch"
                 alignment="left"
-                accentLine
               />
 
               <p className="text-charcoal/70 text-lg mb-10 max-w-lg">

@@ -20,41 +20,36 @@ export default function ServiceCard({
 }: ServiceCardProps) {
   return (
     <motion.div
-      whileHover={{ y: -4 }}
+      whileHover={{ scale: 1.02 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
     >
       <Link href={href} className="block h-full">
-        <div className="h-full bg-white rounded-xl premium-shadow border-t-4 border-gold-500 p-8 transition-colors duration-200">
-          <span className="text-4xl block mb-4" role="img">
-            {icon}
-          </span>
-          <h3 className="font-heading text-navy-900 mb-3">{title}</h3>
-          <p className="text-charcoal/70 mb-5 leading-relaxed">{description}</p>
+        <div className="h-full bg-white rounded-xl shadow-[0_20px_40px_rgba(0,0,0,0.04)] hover:shadow-[0_20px_40px_rgba(0,0,0,0.08)] p-8 transition-shadow duration-300">
+          {/* Icon */}
+          <div className="w-12 h-12 rounded-full bg-ivory-mid flex items-center justify-center mb-5">
+            <span className="text-2xl" role="img">
+              {icon}
+            </span>
+          </div>
+
+          <h3 className="font-heading text-[20px] font-semibold text-on-surface mb-3">
+            {title}
+          </h3>
+          <p className="text-on-surface-variant text-base leading-relaxed font-body mb-5">
+            {description}
+          </p>
 
           {features && features.length > 0 && (
-            <ul className="space-y-2">
+            <div className="flex flex-wrap gap-2">
               {features.map((feature) => (
-                <li
+                <span
                   key={feature}
-                  className="flex items-start gap-2 text-sm text-charcoal/70"
+                  className="inline-block bg-ivory-mid text-on-surface rounded-full px-3 py-1 text-xs font-body"
                 >
-                  <svg
-                    className="w-4 h-4 text-gold-500 mt-0.5 shrink-0"
-                    fill="none"
-                    viewBox="0 0 24 24"
-                    stroke="currentColor"
-                    strokeWidth={2}
-                  >
-                    <path
-                      strokeLinecap="round"
-                      strokeLinejoin="round"
-                      d="M5 13l4 4L19 7"
-                    />
-                  </svg>
                   {feature}
-                </li>
+                </span>
               ))}
-            </ul>
+            </div>
           )}
         </div>
       </Link>

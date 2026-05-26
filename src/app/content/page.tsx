@@ -37,14 +37,14 @@ export default function ContentHubPage() {
         <div className="absolute bottom-0 right-0 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl translate-y-1/2 translate-x-1/2" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <AnimatedReveal direction="up" duration={0.8}>
+          <AnimatedReveal direction="up">
             <div className="w-12 h-1 bg-gold-500 rounded-full mx-auto mb-6" />
             <h1 className="font-heading text-white mb-6 leading-tight">
               Content Hub
             </h1>
           </AnimatedReveal>
 
-          <AnimatedReveal direction="up" delay={0.2} duration={0.8}>
+          <AnimatedReveal direction="up" delay={0.2}>
             <p className="text-xl md:text-2xl text-white/75 max-w-2xl mx-auto font-body leading-relaxed">
               Property insights, market updates, and educational content to help
               you make informed decisions.
@@ -135,7 +135,7 @@ export default function ContentHubPage() {
           subtitle="Our content is a great starting point, but every property journey is unique. Get tailored guidance for your specific situation."
           primaryCTA={{ text: "Book a Consultation", href: "/contact" }}
           secondaryCTA={{ text: "View Success Stories", href: "/success-stories" }}
-          variant="gold"
+          variant="dark"
         />
       </AnimatedReveal>
     </>

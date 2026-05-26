@@ -155,7 +155,6 @@ export default function AssetProgressionPage() {
         ctaText="Book a Consultation"
         ctaHref="/contact"
         backgroundImage="https://images.unsplash.com/photo-1565967511849-76a60a516170?w=1920&q=80"
-        overlayOpacity={0.6}
       />
 
       {/* ── Understanding Asset Progression ──────────────────────── */}
@@ -166,7 +165,6 @@ export default function AssetProgressionPage() {
               title="Understanding Asset Progression"
               subtitle="What it means and why it matters for Singapore homeowners."
               alignment="left"
-              accentLine
             />
           </AnimatedReveal>
 
@@ -202,7 +200,6 @@ export default function AssetProgressionPage() {
             <SectionHeading
               title="Your Upgrading Timeline"
               subtitle="A typical asset progression journey from HDB to private property."
-              accentLine
             />
           </AnimatedReveal>
 
@@ -262,7 +259,6 @@ export default function AssetProgressionPage() {
             <SectionHeading
               title="Key Considerations"
               subtitle="Important factors to evaluate before making your upgrade move."
-              accentLine
             />
           </AnimatedReveal>
 
@@ -367,7 +363,7 @@ export default function AssetProgressionPage() {
           subtitle="Book a no-obligation consultation and let us map out a personalised upgrading plan based on your finances, timeline, and goals."
           primaryCTA={{ text: "Book a Consultation", href: "/contact" }}
           secondaryCTA={{ text: "View Success Stories", href: "/success-stories" }}
-          variant="gold"
+          variant="dark"
         />
       </AnimatedReveal>
     </>

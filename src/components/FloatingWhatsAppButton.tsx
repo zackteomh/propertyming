@@ -2,18 +2,10 @@
 
 import { motion } from "framer-motion";
 
-interface FloatingWhatsAppButtonProps {
-  phoneNumber: string;
-}
-
-export default function FloatingWhatsAppButton({
-  phoneNumber,
-}: FloatingWhatsAppButtonProps) {
-  const cleanNumber = phoneNumber.replace(/\D/g, "");
-
+export default function FloatingWhatsAppButton() {
   return (
     <motion.a
-      href={`https://wa.me/${cleanNumber}`}
+      href="https://wa.me/6591234567"
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat on WhatsApp"

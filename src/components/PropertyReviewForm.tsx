@@ -46,10 +46,10 @@ export default function PropertyReviewForm() {
 
   if (submitted) {
     return (
-      <div className="bg-white rounded-xl premium-shadow p-10 text-center">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gold-100 flex items-center justify-center">
+      <div className="rounded-xl bg-white/80 backdrop-blur-[20px] border border-white/50 shadow-[0_20px_40px_rgba(0,0,0,0.04)] p-10 text-center">
+        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-ivory-mid flex items-center justify-center">
           <svg
-            className="w-8 h-8 text-gold-600"
+            className="w-8 h-8 text-gold"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -58,8 +58,10 @@ export default function PropertyReviewForm() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="font-heading text-navy-900 mb-2">Review Requested</h3>
-        <p className="text-charcoal/70">
+        <h3 className="font-heading text-[20px] font-semibold text-on-surface mb-2">
+          Review Requested
+        </h3>
+        <p className="text-on-surface-variant font-body">
           Thank you for your interest. We will review your property details and
           get back to you shortly.
         </p>
@@ -68,16 +70,22 @@ export default function PropertyReviewForm() {
   }
 
   const inputClasses =
-    "w-full px-4 py-3 rounded-lg border border-navy-100 bg-white text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-colors duration-200";
+    "w-full bg-transparent border-0 border-b border-outline-light py-3 text-on-surface placeholder:text-warm-grey focus:outline-none focus:border-black transition-colors duration-200 font-body";
+
+  const selectClasses =
+    "w-full bg-transparent border-0 border-b border-outline-light py-3 text-on-surface focus:outline-none focus:border-black transition-colors duration-200 font-body appearance-none";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white rounded-xl premium-shadow p-8 md:p-10 space-y-5"
+      className="space-y-8"
     >
       {/* Name */}
       <div>
-        <label htmlFor="pr-name" className="block text-sm font-semibold text-navy-900 mb-1.5">
+        <label
+          htmlFor="pr-name"
+          className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-warm-grey font-body mb-2"
+        >
           Name
         </label>
         <input
@@ -94,7 +102,10 @@ export default function PropertyReviewForm() {
 
       {/* Email */}
       <div>
-        <label htmlFor="pr-email" className="block text-sm font-semibold text-navy-900 mb-1.5">
+        <label
+          htmlFor="pr-email"
+          className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-warm-grey font-body mb-2"
+        >
           Email
         </label>
         <input
@@ -111,7 +122,10 @@ export default function PropertyReviewForm() {
 
       {/* Phone */}
       <div>
-        <label htmlFor="pr-phone" className="block text-sm font-semibold text-navy-900 mb-1.5">
+        <label
+          htmlFor="pr-phone"
+          className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-warm-grey font-body mb-2"
+        >
           Phone
         </label>
         <input
@@ -127,7 +141,10 @@ export default function PropertyReviewForm() {
 
       {/* Property Type */}
       <div>
-        <label htmlFor="pr-propertyType" className="block text-sm font-semibold text-navy-900 mb-1.5">
+        <label
+          htmlFor="pr-propertyType"
+          className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-warm-grey font-body mb-2"
+        >
           Property Type
         </label>
         <select
@@ -136,7 +153,7 @@ export default function PropertyReviewForm() {
           required
           value={form.propertyType}
           onChange={handleChange}
-          className={inputClasses}
+          className={selectClasses}
         >
           <option value="" disabled>
             Select property type
@@ -151,7 +168,10 @@ export default function PropertyReviewForm() {
 
       {/* Location */}
       <div>
-        <label htmlFor="pr-location" className="block text-sm font-semibold text-navy-900 mb-1.5">
+        <label
+          htmlFor="pr-location"
+          className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-warm-grey font-body mb-2"
+        >
           Location
         </label>
         <input
@@ -168,7 +188,10 @@ export default function PropertyReviewForm() {
 
       {/* Timeline */}
       <div>
-        <label htmlFor="pr-timeline" className="block text-sm font-semibold text-navy-900 mb-1.5">
+        <label
+          htmlFor="pr-timeline"
+          className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-warm-grey font-body mb-2"
+        >
           Timeline
         </label>
         <select
@@ -177,7 +200,7 @@ export default function PropertyReviewForm() {
           required
           value={form.timeline}
           onChange={handleChange}
-          className={inputClasses}
+          className={selectClasses}
         >
           <option value="" disabled>
             Select your timeline

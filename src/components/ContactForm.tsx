@@ -9,7 +9,6 @@ const SERVICE_OPTIONS = [
   "First-Time Buyer",
   "Seller Representation",
   "Portfolio Review",
-  "Other",
 ] as const;
 
 interface FormData {
@@ -43,10 +42,10 @@ export default function ContactForm() {
 
   if (submitted) {
     return (
-      <div className="bg-white rounded-xl premium-shadow p-10 text-center">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gold-100 flex items-center justify-center">
+      <div className="rounded-xl bg-white/80 backdrop-blur-[20px] border border-white/50 shadow-[0_20px_40px_rgba(0,0,0,0.04)] p-10 text-center">
+        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-ivory-mid flex items-center justify-center">
           <svg
-            className="w-8 h-8 text-gold-600"
+            className="w-8 h-8 text-gold"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -55,8 +54,10 @@ export default function ContactForm() {
             <path strokeLinecap="round" strokeLinejoin="round" d="M5 13l4 4L19 7" />
           </svg>
         </div>
-        <h3 className="font-heading text-navy-900 mb-2">Thank You</h3>
-        <p className="text-charcoal/70">
+        <h3 className="font-heading text-[20px] font-semibold text-on-surface mb-2">
+          Thank You
+        </h3>
+        <p className="text-on-surface-variant font-body">
           Your message has been received. We will be in touch shortly.
         </p>
       </div>
@@ -64,16 +65,22 @@ export default function ContactForm() {
   }
 
   const inputClasses =
-    "w-full px-4 py-3 rounded-lg border border-navy-100 bg-white text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-colors duration-200";
+    "w-full bg-transparent border-0 border-b border-outline-light py-3 text-on-surface placeholder:text-warm-grey focus:outline-none focus:border-black transition-colors duration-200 font-body";
+
+  const selectClasses =
+    "w-full bg-transparent border-0 border-b border-outline-light py-3 text-on-surface focus:outline-none focus:border-black transition-colors duration-200 font-body appearance-none";
 
   return (
     <form
       onSubmit={handleSubmit}
-      className="bg-white rounded-xl premium-shadow p-8 md:p-10 space-y-5"
+      className="space-y-8"
     >
       {/* Name */}
       <div>
-        <label htmlFor="cf-name" className="block text-sm font-semibold text-navy-900 mb-1.5">
+        <label
+          htmlFor="cf-name"
+          className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-warm-grey font-body mb-2"
+        >
           Name
         </label>
         <input
@@ -90,7 +97,10 @@ export default function ContactForm() {
 
       {/* Email */}
       <div>
-        <label htmlFor="cf-email" className="block text-sm font-semibold text-navy-900 mb-1.5">
+        <label
+          htmlFor="cf-email"
+          className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-warm-grey font-body mb-2"
+        >
           Email
         </label>
         <input
@@ -107,7 +117,10 @@ export default function ContactForm() {
 
       {/* Phone */}
       <div>
-        <label htmlFor="cf-phone" className="block text-sm font-semibold text-navy-900 mb-1.5">
+        <label
+          htmlFor="cf-phone"
+          className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-warm-grey font-body mb-2"
+        >
           Phone
         </label>
         <input
@@ -123,7 +136,10 @@ export default function ContactForm() {
 
       {/* Service */}
       <div>
-        <label htmlFor="cf-service" className="block text-sm font-semibold text-navy-900 mb-1.5">
+        <label
+          htmlFor="cf-service"
+          className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-warm-grey font-body mb-2"
+        >
           Service
         </label>
         <select
@@ -132,7 +148,7 @@ export default function ContactForm() {
           required
           value={form.service}
           onChange={handleChange}
-          className={inputClasses}
+          className={selectClasses}
         >
           <option value="" disabled>
             Select a service
@@ -147,7 +163,10 @@ export default function ContactForm() {
 
       {/* Message */}
       <div>
-        <label htmlFor="cf-message" className="block text-sm font-semibold text-navy-900 mb-1.5">
+        <label
+          htmlFor="cf-message"
+          className="block text-[12px] font-semibold tracking-[0.1em] uppercase text-warm-grey font-body mb-2"
+        >
           Message
         </label>
         <textarea

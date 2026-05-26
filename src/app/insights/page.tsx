@@ -23,14 +23,14 @@ export default function InsightsPage() {
         <div className="absolute bottom-0 right-0 w-72 h-72 bg-gold-500/5 rounded-full blur-3xl translate-y-1/2 translate-x-1/2" />
 
         <div className="relative z-10 max-w-4xl mx-auto text-center">
-          <AnimatedReveal direction="up" duration={0.8}>
+          <AnimatedReveal direction="up">
             <div className="w-12 h-1 bg-gold-500 rounded-full mx-auto mb-6" />
             <h1 className="font-heading text-white mb-6 leading-tight">
               Singapore Property Insights
             </h1>
           </AnimatedReveal>
 
-          <AnimatedReveal direction="up" delay={0.2} duration={0.8}>
+          <AnimatedReveal direction="up" delay={0.2}>
             <p className="text-xl md:text-2xl text-white/75 max-w-2xl mx-auto font-body leading-relaxed">
               In-depth educational guides to help you understand the key
               concepts, regulations, and strategies behind property decisions in
@@ -47,7 +47,6 @@ export default function InsightsPage() {
             <SectionHeading
               title="Featured Guide"
               subtitle="Start here for one of our most comprehensive resources."
-              accentLine
             />
           </AnimatedReveal>
 
@@ -115,7 +114,6 @@ export default function InsightsPage() {
             <SectionHeading
               title="All Guides"
               subtitle="Explore our full library of property education resources."
-              accentLine
             />
           </AnimatedReveal>
 
@@ -255,7 +253,7 @@ export default function InsightsPage() {
             text: "View Success Stories",
             href: "/success-stories",
           }}
-          variant="gold"
+          variant="dark"
         />
       </AnimatedReveal>
     </>

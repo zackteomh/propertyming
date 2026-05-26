@@ -5,9 +5,9 @@ import PremiumButton from "@/components/PremiumButton";
 
 const BUDGET_OPTIONS = [
   "Under S$500K",
-  "S$500K–S$1M",
-  "S$1M–S$2M",
-  "S$2M–S$5M",
+  "S$500K--S$1M",
+  "S$1M--S$2M",
+  "S$2M--S$5M",
   "Above S$5M",
   "Prefer not to say",
 ] as const;
@@ -22,9 +22,9 @@ const PROPERTY_INTEREST_OPTIONS = [
 
 const TIMELINE_OPTIONS = [
   "Ready to invest",
-  "1–3 months",
-  "3–6 months",
-  "6–12 months",
+  "1--3 months",
+  "3--6 months",
+  "6--12 months",
   "Just exploring",
 ] as const;
 
@@ -66,9 +66,9 @@ export default function InvestmentCallForm() {
   if (submitted) {
     return (
       <div className="bg-white rounded-xl premium-shadow p-10 text-center">
-        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-gold-100 flex items-center justify-center">
+        <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-ivory-mid flex items-center justify-center">
           <svg
-            className="w-8 h-8 text-gold-600"
+            className="w-8 h-8 text-gold"
             fill="none"
             viewBox="0 0 24 24"
             stroke="currentColor"
@@ -81,8 +81,8 @@ export default function InvestmentCallForm() {
             />
           </svg>
         </div>
-        <h3 className="font-heading text-navy-900 mb-2">Call Requested</h3>
-        <p className="text-charcoal/70">
+        <h3 className="font-heading text-on-surface mb-2">Call Requested</h3>
+        <p className="text-on-surface-variant">
           Thank you for your interest. We will be in touch shortly to schedule
           your investment strategy call.
         </p>
@@ -91,7 +91,7 @@ export default function InvestmentCallForm() {
   }
 
   const inputClasses =
-    "w-full px-4 py-3 rounded-lg border border-navy-100 bg-white text-charcoal placeholder:text-charcoal/40 focus:outline-none focus:ring-2 focus:ring-gold-500 focus:border-gold-500 transition-colors duration-200";
+    "w-full px-4 py-3 rounded-lg border border-outline-light bg-white text-on-surface placeholder:text-warm-grey focus:outline-none focus:ring-2 focus:ring-gold focus:border-gold transition-colors duration-200";
 
   return (
     <form
@@ -102,7 +102,7 @@ export default function InvestmentCallForm() {
       <div>
         <label
           htmlFor="ic-name"
-          className="block text-sm font-semibold text-navy-900 mb-1.5"
+          className="block text-sm font-semibold text-on-surface mb-1.5"
         >
           Name
         </label>
@@ -122,7 +122,7 @@ export default function InvestmentCallForm() {
       <div>
         <label
           htmlFor="ic-email"
-          className="block text-sm font-semibold text-navy-900 mb-1.5"
+          className="block text-sm font-semibold text-on-surface mb-1.5"
         >
           Email
         </label>
@@ -142,7 +142,7 @@ export default function InvestmentCallForm() {
       <div>
         <label
           htmlFor="ic-phone"
-          className="block text-sm font-semibold text-navy-900 mb-1.5"
+          className="block text-sm font-semibold text-on-surface mb-1.5"
         >
           Phone
         </label>
@@ -161,7 +161,7 @@ export default function InvestmentCallForm() {
       <div>
         <label
           htmlFor="ic-budget"
-          className="block text-sm font-semibold text-navy-900 mb-1.5"
+          className="block text-sm font-semibold text-on-surface mb-1.5"
         >
           Investment Budget Range
         </label>
@@ -188,7 +188,7 @@ export default function InvestmentCallForm() {
       <div>
         <label
           htmlFor="ic-propertyInterest"
-          className="block text-sm font-semibold text-navy-900 mb-1.5"
+          className="block text-sm font-semibold text-on-surface mb-1.5"
         >
           Property Interest
         </label>
@@ -215,7 +215,7 @@ export default function InvestmentCallForm() {
       <div>
         <label
           htmlFor="ic-timeline"
-          className="block text-sm font-semibold text-navy-900 mb-1.5"
+          className="block text-sm font-semibold text-on-surface mb-1.5"
         >
           Preferred Timeline
         </label>
@@ -242,7 +242,7 @@ export default function InvestmentCallForm() {
       <div>
         <label
           htmlFor="ic-notes"
-          className="block text-sm font-semibold text-navy-900 mb-1.5"
+          className="block text-sm font-semibold text-on-surface mb-1.5"
         >
           Additional Notes
         </label>
