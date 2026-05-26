@@ -1,0 +1,129 @@
+@import "tailwindcss";
+
+@theme inline {
+  /* Gold palette */
+  --color-gold-50: #FDF9F0;
+  --color-gold-100: #FAF0D8;
+  --color-gold-200: #F5E0B0;
+  --color-gold-300: #EFCF88;
+  --color-gold-400: #E8BC5E;
+  --color-gold-500: #D4A543;
+  --color-gold-600: #B8892E;
+  --color-gold-700: #8F6B24;
+  --color-gold-800: #6B501C;
+  --color-gold-900: #4A3714;
+
+  /* Navy palette */
+  --color-navy-50: #EEF1F6;
+  --color-navy-100: #D5DBEA;
+  --color-navy-200: #ABB7D5;
+  --color-navy-300: #8193BF;
+  --color-navy-400: #5770AA;
+  --color-navy-500: #3D5692;
+  --color-navy-600: #2F4375;
+  --color-navy-700: #233359;
+  --color-navy-800: #182340;
+  --color-navy-900: #0F1729;
+  --color-navy-950: #080C16;
+
+  /* Accent colors */
+  --color-cream: #FAF8F5;
+  --color-charcoal: #2D2D2D;
+
+  /* Typography */
+  --font-heading: Georgia, "Times New Roman", Times, serif;
+  --font-body: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ── Base Styles ───────────────────────────────────────────────────── */
+
+html {
+  scroll-behavior: smooth;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  line-height: 1.7;
+  letter-spacing: -0.01em;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  color: var(--color-navy-900);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  font-weight: 700;
+}
+
+h1 {
+  font-size: clamp(2.25rem, 5vw, 3.75rem);
+}
+
+h2 {
+  font-size: clamp(1.75rem, 4vw, 2.75rem);
+}
+
+h3 {
+  font-size: clamp(1.25rem, 3vw, 1.75rem);
+}
+
+p {
+  max-width: 70ch;
+}
+
+a {
+  transition: color 0.2s ease, opacity 0.2s ease;
+}
+
+::selection {
+  background-color: var(--color-gold-200);
+  color: var(--color-navy-900);
+}
+
+/* ── Utility Classes ───────────────────────────────────────────────── */
+
+.text-gradient {
+  background: linear-gradient(135deg, var(--color-gold-500) 0%, var(--color-gold-300) 50%, var(--color-gold-600) 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.premium-shadow {
+  box-shadow:
+    0 1px 2px rgba(15, 23, 41, 0.04),
+    0 4px 8px rgba(15, 23, 41, 0.04),
+    0 12px 24px rgba(15, 23, 41, 0.06),
+    0 24px 48px rgba(15, 23, 41, 0.04);
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  backdrop-filter: blur(16px) saturate(180%);
+  -webkit-backdrop-filter: blur(16px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 1rem;
+}
+
+/* ── Scrollbar Styling ─────────────────────────────────────────────── */
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-cream);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-navy-200);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-navy-400);
+}
