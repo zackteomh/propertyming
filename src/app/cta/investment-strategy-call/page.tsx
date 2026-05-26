@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import AnimatedReveal from "@/components/AnimatedReveal";
 import InvestmentCallForm from "./InvestmentCallForm";
 
@@ -49,11 +51,15 @@ const sessionDetails = [
 export default function InvestmentStrategyCallPage() {
   return (
     <>
+      <Header />
+
       {/* ── Hero Area ─────────────────────────────────────────────── */}
-      <section className="bg-navy-900 py-20 px-6">
-        <div className="max-w-4xl mx-auto text-center">
+      <section className="bg-on-surface pt-[72px] py-20">
+        <div className="container-luxury max-w-4xl text-center">
           <AnimatedReveal direction="up">
-            <div className="w-12 h-1 bg-gold-500 rounded-full mx-auto mb-6" />
+            <span className="text-label-sm text-gold mb-6 block">
+              Strategy Session
+            </span>
             <h1 className="font-heading text-white mb-6 leading-tight">
               Book Your Investment Strategy Call
             </h1>
@@ -68,12 +74,12 @@ export default function InvestmentStrategyCallPage() {
       </section>
 
       {/* ── Two-Column Content ────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-cream">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <section className="section-gap bg-ivory-dim">
+        <div className="container-luxury grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* LEFT — What to expect */}
           <AnimatedReveal direction="left">
             <div>
-              <h2 className="font-heading text-navy-900 mb-8">
+              <h2 className="font-heading text-on-surface mb-8">
                 What We&apos;ll Cover
               </h2>
 
@@ -81,14 +87,14 @@ export default function InvestmentStrategyCallPage() {
               <ol className="space-y-6 mb-12">
                 {agenda.map((item) => (
                   <li key={item.number} className="flex items-start gap-4">
-                    <span className="w-8 h-8 rounded-full bg-gold-500 text-navy-950 flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">
+                    <span className="w-8 h-8 rounded-full bg-gold text-black flex items-center justify-center text-sm font-bold shrink-0 mt-0.5">
                       {item.number}
                     </span>
                     <div>
-                      <p className="font-semibold text-navy-900">
+                      <p className="font-semibold text-on-surface">
                         {item.title}
                       </p>
-                      <p className="text-charcoal/70 text-sm">
+                      <p className="text-on-surface-variant text-sm">
                         {item.description}
                       </p>
                     </div>
@@ -97,17 +103,17 @@ export default function InvestmentStrategyCallPage() {
               </ol>
 
               {/* Session Details box */}
-              <div className="rounded-xl bg-gold-50 p-6 mb-8">
-                <h3 className="font-heading text-navy-900 mb-4">
+              <div className="rounded-xl bg-ivory-mid p-6 mb-8">
+                <h3 className="font-heading text-on-surface mb-4">
                   Session Details
                 </h3>
                 <dl className="grid grid-cols-2 gap-y-3 gap-x-6">
                   {sessionDetails.map((detail) => (
                     <div key={detail.label}>
-                      <dt className="text-sm text-charcoal/50">
+                      <dt className="text-sm text-warm-grey">
                         {detail.label}
                       </dt>
-                      <dd className="font-semibold text-navy-900">
+                      <dd className="font-semibold text-on-surface">
                         {detail.value}
                       </dd>
                     </div>
@@ -116,9 +122,9 @@ export default function InvestmentStrategyCallPage() {
               </div>
 
               {/* Prominent Disclaimer */}
-              <div className="border-l-4 border-gold-500 bg-gold-50 p-4 rounded-r-lg">
-                <p className="text-sm text-charcoal/70 leading-relaxed">
-                  <strong className="text-navy-900">
+              <div className="border-l-4 border-gold bg-ivory-mid p-4 rounded-r-lg">
+                <p className="text-sm text-on-surface-variant leading-relaxed">
+                  <strong className="text-on-surface">
                     Important Disclaimer:
                   </strong>{" "}
                   This session provides general property guidance based on market
@@ -136,6 +142,8 @@ export default function InvestmentStrategyCallPage() {
           </AnimatedReveal>
         </div>
       </section>
+
+      <Footer />
     </>
   );
 }

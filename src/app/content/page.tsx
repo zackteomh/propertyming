@@ -2,6 +2,8 @@
 
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import ContentCard from "@/components/ContentCard";
 import AnimatedReveal from "@/components/AnimatedReveal";
 import CTASection from "@/components/CTASection";
@@ -31,14 +33,18 @@ export default function ContentHubPage() {
 
   return (
     <>
-      {/* ── Hero ─────────────────────────────────────────────────── */}
-      <section className="relative py-24 md:py-32 px-6 bg-navy-900 overflow-hidden">
-        <div className="absolute top-0 left-0 w-80 h-80 bg-gold-500/5 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2" />
-        <div className="absolute bottom-0 right-0 w-64 h-64 bg-gold-500/5 rounded-full blur-3xl translate-y-1/2 translate-x-1/2" />
+      <Header />
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
+      {/* ── Hero ─────────────────────────────────────────────────── */}
+      <section className="relative pt-[72px] bg-on-surface overflow-hidden">
+        <div className="absolute top-0 left-0 w-80 h-80 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2" />
+        <div className="absolute bottom-0 right-0 w-64 h-64 bg-gold/5 rounded-full blur-3xl translate-y-1/2 translate-x-1/2" />
+
+        <div className="relative z-10 container-luxury py-24 md:py-32 text-center">
           <AnimatedReveal direction="up">
-            <div className="w-12 h-1 bg-gold-500 rounded-full mx-auto mb-6" />
+            <span className="text-label-sm text-gold mb-6 block">
+              Resources
+            </span>
             <h1 className="font-heading text-white mb-6 leading-tight">
               Content Hub
             </h1>
@@ -54,8 +60,8 @@ export default function ContentHubPage() {
       </section>
 
       {/* ── Filter Tabs + Grid ───────────────────────────────────── */}
-      <section className="py-20 md:py-24 px-6 bg-cream">
-        <div className="max-w-7xl mx-auto">
+      <section className="section-gap bg-ivory-dim">
+        <div className="container-luxury">
           {/* Filter pills */}
           <AnimatedReveal>
             <div className="flex flex-wrap items-center justify-center gap-3 mb-14">
@@ -65,8 +71,8 @@ export default function ContentHubPage() {
                   onClick={() => setActiveFilter(cat)}
                   className={`px-5 py-2.5 rounded-full text-sm font-semibold transition-colors duration-200 ${
                     activeFilter === cat
-                      ? "bg-gold-500 text-navy-950"
-                      : "bg-navy-100 text-navy-700 hover:bg-navy-200"
+                      ? "bg-gold text-black"
+                      : "bg-ivory-mid text-on-surface-variant hover:bg-ivory-high"
                   }`}
                 >
                   {cat}
@@ -115,10 +121,10 @@ export default function ContentHubPage() {
                 className="text-center py-20"
               >
                 <div className="text-5xl mb-4">&#x1F50D;</div>
-                <h3 className="font-heading text-navy-900 mb-2">
+                <h3 className="font-heading text-on-surface mb-2">
                   No content found
                 </h3>
-                <p className="text-charcoal/60 max-w-md mx-auto">
+                <p className="text-on-surface-variant max-w-md mx-auto">
                   There is no content matching the &ldquo;{activeFilter}&rdquo;
                   filter at the moment. Try selecting a different category.
                 </p>
@@ -138,6 +144,8 @@ export default function ContentHubPage() {
           variant="dark"
         />
       </AnimatedReveal>
+
+      <Footer />
     </>
   );
 }

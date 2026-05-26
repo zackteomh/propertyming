@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import AnimatedReveal from "@/components/AnimatedReveal";
 import SectionHeading from "@/components/SectionHeading";
 import ContactForm from "@/components/ContactForm";
@@ -62,7 +64,7 @@ const contactDetails = [
   },
   {
     label: "Hours",
-    value: "Mon–Fri 9:00 AM – 6:00 PM, Sat 10:00 AM – 2:00 PM",
+    value: "Mon-Fri 9:00 AM - 6:00 PM, Sat 10:00 AM - 2:00 PM",
     href: undefined,
     icon: (
       <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.8}>
@@ -86,18 +88,21 @@ const trustBadges = [
 export default function ContactPage() {
   return (
     <>
+      <Header />
+
       {/* ── Main Contact Section ──────────────────────────────────── */}
-      <section className="py-24 px-6 bg-cream">
-        <div className="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
+      <section className="pt-[72px] section-gap bg-ivory-dim">
+        <div className="container-luxury grid grid-cols-1 lg:grid-cols-2 gap-16 items-start">
           {/* LEFT — Contact Information */}
           <AnimatedReveal direction="left">
             <div>
               <SectionHeading
                 title="Get in Touch"
                 alignment="left"
+                label="Contact"
               />
 
-              <p className="text-charcoal/70 text-lg mb-10 max-w-lg">
+              <p className="text-on-surface-variant text-lg mb-10 max-w-lg">
                 Schedule a no-obligation consultation to discuss your property
                 goals. We are here to help you make informed decisions with
                 clarity and confidence.
@@ -108,14 +113,14 @@ export default function ContactPage() {
                 {contactDetails.map((item) => {
                   const content = (
                     <div className="flex items-start gap-4">
-                      <span className="mt-0.5 text-gold-600 shrink-0">
+                      <span className="mt-0.5 text-gold shrink-0">
                         {item.icon}
                       </span>
                       <div>
-                        <p className="text-sm font-semibold text-navy-900">
+                        <p className="text-sm font-semibold text-on-surface">
                           {item.label}
                         </p>
-                        <p className="text-charcoal/70">{item.value}</p>
+                        <p className="text-on-surface-variant">{item.value}</p>
                       </div>
                     </div>
                   );
@@ -125,7 +130,7 @@ export default function ContactPage() {
                       {item.href ? (
                         <a
                           href={item.href}
-                          className="hover:text-gold-600 transition-colors"
+                          className="hover:text-gold transition-colors"
                         >
                           {content}
                         </a>
@@ -155,7 +160,7 @@ export default function ContactPage() {
                 {trustBadges.map((badge) => (
                   <span
                     key={badge}
-                    className="px-4 py-2 rounded-lg bg-navy-50 text-navy-700 text-sm font-semibold border border-navy-100"
+                    className="px-4 py-2 rounded-lg bg-ivory-mid text-on-surface text-sm font-semibold border border-outline-light"
                   >
                     {badge}
                   </span>
@@ -172,15 +177,17 @@ export default function ContactPage() {
       </section>
 
       {/* ── Map Placeholder ───────────────────────────────────────── */}
-      <section className="px-6 pb-24 bg-cream">
-        <div className="max-w-7xl mx-auto">
+      <section className="px-5 lg:px-20 pb-24 bg-ivory-dim">
+        <div className="container-luxury">
           <AnimatedReveal>
-            <div className="w-full h-72 rounded-xl bg-navy-100 flex items-center justify-center text-navy-500 font-heading text-lg">
+            <div className="w-full h-72 rounded-xl bg-ivory-mid flex items-center justify-center text-warm-grey font-heading text-lg">
               Map &mdash; 1 Raffles Place, Singapore
             </div>
           </AnimatedReveal>
         </div>
       </section>
+
+      <Footer />
     </>
   );
 }

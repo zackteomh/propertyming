@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import SectionHeading from "@/components/SectionHeading";
 import ServiceCard from "@/components/ServiceCard";
@@ -62,6 +64,8 @@ export default function HomePage() {
 
   return (
     <>
+      <Header />
+
       {/* ── Hero ─────────────────────────────────────────────────── */}
       <HeroSection
         title="Strategic Property Guidance for Singapore"
@@ -72,12 +76,13 @@ export default function HomePage() {
       />
 
       {/* ── Services ─────────────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-cream">
-        <div className="max-w-7xl mx-auto">
+      <section className="section-gap bg-ivory-dim">
+        <div className="container-luxury">
           <AnimatedReveal>
             <SectionHeading
               title="Our Services"
               subtitle="Comprehensive property guidance tailored to every stage of your property journey."
+              label="What We Do"
             />
           </AnimatedReveal>
 
@@ -98,15 +103,17 @@ export default function HomePage() {
       </section>
 
       {/* ── Why Choose Us ────────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-navy-900">
-        <div className="max-w-7xl mx-auto">
+      <section className="section-gap bg-on-surface">
+        <div className="container-luxury">
           <AnimatedReveal>
             <div className="text-center mb-16">
-              <div className="w-12 h-1 bg-gold-500 rounded-full mx-auto mb-6" />
+              <span className="text-label-sm text-gold mb-4 block">
+                Our Track Record
+              </span>
               <h2 className="font-heading text-white mb-4">
                 Why Choose PropertyMing
               </h2>
-              <p className="text-lg text-white/70 max-w-2xl mx-auto">
+              <p className="text-body-lg text-white/70 max-w-2xl mx-auto">
                 We combine local market expertise with a client-first approach to
                 help you make confident property decisions.
               </p>
@@ -118,7 +125,7 @@ export default function HomePage() {
               <AnimatedReveal key={stat.label} delay={index * 0.15}>
                 <div className="text-center p-8 rounded-xl border border-white/10 bg-white/5">
                   {/* placeholder values — not verified */}
-                  <div className="text-4xl md:text-5xl font-heading font-bold text-gold-400 mb-3">
+                  <div className="text-4xl md:text-5xl font-heading font-bold text-gold mb-3">
                     {stat.value}
                   </div>
                   <div className="text-white/70 text-lg">{stat.label}</div>
@@ -130,12 +137,13 @@ export default function HomePage() {
       </section>
 
       {/* ── Featured Success Stories ─────────────────────────────── */}
-      <section className="py-24 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
+      <section className="section-gap bg-ivory">
+        <div className="container-luxury">
           <AnimatedReveal>
             <SectionHeading
               title="Featured Success Stories"
               subtitle="See how we have helped clients achieve their property goals."
+              label="Case Studies"
             />
           </AnimatedReveal>
 
@@ -158,12 +166,13 @@ export default function HomePage() {
       </section>
 
       {/* ── Testimonials ─────────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-cream">
-        <div className="max-w-7xl mx-auto">
+      <section className="section-gap bg-ivory-dim">
+        <div className="container-luxury">
           <AnimatedReveal>
             <SectionHeading
               title="What Our Clients Say"
               subtitle="Hear from homeowners and investors who trusted us with their property journey."
+              label="Testimonials"
             />
           </AnimatedReveal>
 
@@ -192,6 +201,8 @@ export default function HomePage() {
           variant="dark"
         />
       </AnimatedReveal>
+
+      <Footer />
     </>
   );
 }

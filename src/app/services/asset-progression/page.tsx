@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import HeroSection from "@/components/HeroSection";
 import SectionHeading from "@/components/SectionHeading";
 import AnimatedReveal from "@/components/AnimatedReveal";
@@ -148,6 +150,8 @@ const howWeHelp = [
 export default function AssetProgressionPage() {
   return (
     <>
+      <Header />
+
       {/* ── Hero ─────────────────────────────────────────────────── */}
       <HeroSection
         title="Asset Progression: From HDB to Private Property"
@@ -158,31 +162,32 @@ export default function AssetProgressionPage() {
       />
 
       {/* ── Understanding Asset Progression ──────────────────────── */}
-      <section className="py-24 px-6 bg-cream">
-        <div className="max-w-4xl mx-auto">
+      <section className="section-gap bg-ivory-dim">
+        <div className="container-luxury max-w-4xl">
           <AnimatedReveal>
             <SectionHeading
               title="Understanding Asset Progression"
               subtitle="What it means and why it matters for Singapore homeowners."
               alignment="left"
+              label="Overview"
             />
           </AnimatedReveal>
 
           <AnimatedReveal delay={0.15}>
             <div className="prose prose-lg max-w-none">
-              <p className="text-charcoal/80 leading-relaxed mb-6">
+              <p className="text-on-surface-variant leading-relaxed mb-6">
                 Asset progression is the process of strategically upgrading your property holdings
                 over time — typically starting with an HDB flat and moving towards private property
                 such as a condominium or landed home. It is one of the most common wealth-building
                 strategies for Singaporean homeowners.
               </p>
-              <p className="text-charcoal/80 leading-relaxed mb-6">
+              <p className="text-on-surface-variant leading-relaxed mb-6">
                 The concept is straightforward: by building equity in your HDB through mortgage
                 repayments and market appreciation, you accumulate a financial base that can be
                 used as a springboard to purchase a private property — often with better long-term
                 capital appreciation potential and no lease decay concerns (for freehold properties).
               </p>
-              <p className="text-charcoal/80 leading-relaxed">
+              <p className="text-on-surface-variant leading-relaxed">
                 However, the execution requires careful planning. Factors such as the Minimum
                 Occupation Period (MOP), Total Debt Servicing Ratio (TDSR), CPF usage rules,
                 and market conditions all play a role. A misstep in timing or financial planning
@@ -194,19 +199,20 @@ export default function AssetProgressionPage() {
       </section>
 
       {/* ── Timeline Section ─────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-white">
-        <div className="max-w-5xl mx-auto">
+      <section className="section-gap bg-ivory">
+        <div className="container-luxury max-w-5xl">
           <AnimatedReveal>
             <SectionHeading
               title="Your Upgrading Timeline"
               subtitle="A typical asset progression journey from HDB to private property."
+              label="Timeline"
             />
           </AnimatedReveal>
 
           <div className="relative">
             {/* Vertical line connecting timeline items */}
-            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-gold-200 -translate-x-1/2 hidden md:block" />
-            <div className="absolute left-8 top-0 bottom-0 w-px bg-gold-200 md:hidden" />
+            <div className="absolute left-8 md:left-1/2 top-0 bottom-0 w-px bg-outline-light -translate-x-1/2 hidden md:block" />
+            <div className="absolute left-8 top-0 bottom-0 w-px bg-outline-light md:hidden" />
 
             <div className="space-y-12 md:space-y-16">
               {timelineStages.map((stage, index) => (
@@ -226,19 +232,19 @@ export default function AssetProgressionPage() {
                         index % 2 === 0 ? "md:text-right" : "md:text-left"
                       }`}
                     >
-                      <span className="inline-block px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-700 bg-gold-50 rounded-full mb-3">
+                      <span className="bg-ivory-mid text-on-surface rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] inline-block mb-3">
                         {stage.period}
                       </span>
-                      <h3 className="font-heading text-navy-900 mb-3">
+                      <h3 className="font-heading text-on-surface mb-3">
                         {stage.title}
                       </h3>
-                      <p className="text-charcoal/70 leading-relaxed">
+                      <p className="text-on-surface-variant leading-relaxed">
                         {stage.description}
                       </p>
                     </div>
 
                     {/* Center dot */}
-                    <div className="absolute left-8 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gold-500 border-4 border-white premium-shadow flex items-center justify-center text-white z-10">
+                    <div className="absolute left-8 md:left-1/2 -translate-x-1/2 w-10 h-10 rounded-full bg-gold border-4 border-ivory premium-shadow flex items-center justify-center text-white z-10">
                       {stage.icon}
                     </div>
 
@@ -253,26 +259,27 @@ export default function AssetProgressionPage() {
       </section>
 
       {/* ── Key Considerations ───────────────────────────────────── */}
-      <section className="py-24 px-6 bg-cream">
-        <div className="max-w-7xl mx-auto">
+      <section className="section-gap bg-ivory-dim">
+        <div className="container-luxury">
           <AnimatedReveal>
             <SectionHeading
               title="Key Considerations"
               subtitle="Important factors to evaluate before making your upgrade move."
+              label="Planning"
             />
           </AnimatedReveal>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {considerations.map((item, index) => (
               <AnimatedReveal key={item.title} delay={index * 0.1}>
-                <div className="h-full bg-white rounded-xl premium-shadow p-8 border-t-4 border-gold-500">
-                  <div className="w-12 h-12 rounded-lg bg-navy-50 flex items-center justify-center text-navy-700 mb-5">
+                <div className="h-full bg-white rounded-xl premium-shadow p-8 border-t-4 border-gold">
+                  <div className="w-12 h-12 rounded-lg bg-ivory-mid flex items-center justify-center text-on-surface-variant mb-5">
                     {item.icon}
                   </div>
-                  <h3 className="font-heading text-navy-900 mb-3 text-lg">
+                  <h3 className="font-heading text-on-surface mb-3 text-lg">
                     {item.title}
                   </h3>
-                  <p className="text-charcoal/70 leading-relaxed text-sm">
+                  <p className="text-on-surface-variant leading-relaxed text-sm">
                     {item.description}
                   </p>
                 </div>
@@ -283,13 +290,15 @@ export default function AssetProgressionPage() {
       </section>
 
       {/* ── How We Help ──────────────────────────────────────────── */}
-      <section className="py-24 px-6 bg-navy-900">
-        <div className="max-w-5xl mx-auto">
+      <section className="section-gap bg-on-surface">
+        <div className="container-luxury max-w-5xl">
           <AnimatedReveal>
             <div className="text-center mb-16">
-              <div className="w-12 h-1 bg-gold-500 rounded-full mx-auto mb-6" />
+              <span className="text-label-sm text-gold mb-4 block">
+                Our Process
+              </span>
               <h2 className="font-heading text-white mb-4">How We Help</h2>
-              <p className="text-lg text-white/70 max-w-2xl mx-auto">
+              <p className="text-body-lg text-white/70 max-w-2xl mx-auto">
                 Our structured approach ensures every aspect of your asset progression
                 is carefully planned and executed.
               </p>
@@ -300,7 +309,7 @@ export default function AssetProgressionPage() {
             {howWeHelp.map((item, index) => (
               <AnimatedReveal key={item.step} delay={index * 0.15}>
                 <div className="p-8 rounded-xl border border-white/10 bg-white/5 h-full">
-                  <span className="text-3xl font-heading font-bold text-gold-400 mb-4 block">
+                  <span className="text-3xl font-heading font-bold text-gold mb-4 block">
                     {item.step}
                   </span>
                   <h3 className="font-heading text-white mb-3 text-xl">
@@ -317,14 +326,14 @@ export default function AssetProgressionPage() {
       </section>
 
       {/* ── Disclaimer ───────────────────────────────────────────── */}
-      <section className="py-20 px-6 bg-white">
-        <div className="max-w-3xl mx-auto">
+      <section className="py-20 bg-ivory">
+        <div className="container-luxury max-w-3xl">
           <AnimatedReveal>
-            <div className="bg-navy-50 border border-navy-200 rounded-xl p-8">
+            <div className="bg-ivory-dim border border-outline-light rounded-xl p-8">
               <div className="flex items-start gap-4">
-                <div className="w-10 h-10 rounded-full bg-navy-100 flex items-center justify-center shrink-0 mt-0.5">
+                <div className="w-10 h-10 rounded-full bg-ivory-mid flex items-center justify-center shrink-0 mt-0.5">
                   <svg
-                    className="w-5 h-5 text-navy-600"
+                    className="w-5 h-5 text-on-surface-variant"
                     fill="none"
                     viewBox="0 0 24 24"
                     stroke="currentColor"
@@ -338,10 +347,10 @@ export default function AssetProgressionPage() {
                   </svg>
                 </div>
                 <div>
-                  <h4 className="font-heading text-navy-900 text-lg mb-2">
+                  <h4 className="font-heading text-on-surface text-lg mb-2">
                     Important Disclaimer
                   </h4>
-                  <p className="text-charcoal/70 text-sm leading-relaxed">
+                  <p className="text-on-surface-variant text-sm leading-relaxed">
                     This information is for educational purposes only and does not
                     constitute financial advice. Property values may fluctuate. Past
                     performance is not indicative of future results. All figures,
@@ -366,6 +375,8 @@ export default function AssetProgressionPage() {
           variant="dark"
         />
       </AnimatedReveal>
+
+      <Footer />
     </>
   );
 }

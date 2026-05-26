@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import SuccessStoryCard from "@/components/SuccessStoryCard";
 import AnimatedReveal from "@/components/AnimatedReveal";
@@ -14,15 +16,19 @@ export const metadata: Metadata = {
 export default function SuccessStoriesPage() {
   return (
     <>
-      {/* ── Hero ─────────────────────────────────────────────────── */}
-      <section className="relative py-24 md:py-32 px-6 bg-navy-900 overflow-hidden">
-        {/* Subtle decorative element */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
-        <div className="absolute bottom-0 left-0 w-72 h-72 bg-gold-500/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+      <Header />
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
+      {/* ── Hero ─────────────────────────────────────────────────── */}
+      <section className="relative pt-[72px] bg-on-surface overflow-hidden">
+        {/* Subtle decorative element */}
+        <div className="absolute top-0 right-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 translate-x-1/2" />
+        <div className="absolute bottom-0 left-0 w-72 h-72 bg-gold/5 rounded-full blur-3xl translate-y-1/2 -translate-x-1/2" />
+
+        <div className="relative z-10 container-luxury py-24 md:py-32 text-center">
           <AnimatedReveal direction="up">
-            <div className="w-12 h-1 bg-gold-500 rounded-full mx-auto mb-6" />
+            <span className="text-label-sm text-gold mb-6 block">
+              Case Studies
+            </span>
             <h1 className="font-heading text-white mb-6 leading-tight">
               Client Success Stories
             </h1>
@@ -39,12 +45,13 @@ export default function SuccessStoriesPage() {
       </section>
 
       {/* ── Stories Grid ─────────────────────────────────────────── */}
-      <section className="py-20 md:py-24 px-6 bg-cream">
-        <div className="max-w-7xl mx-auto">
+      <section className="section-gap bg-ivory-dim">
+        <div className="container-luxury">
           <AnimatedReveal>
             <SectionHeading
               title="Our Track Record"
               subtitle="Browse through selected case studies showcasing different property scenarios and strategies."
+              label="Results"
             />
           </AnimatedReveal>
 
@@ -67,9 +74,9 @@ export default function SuccessStoriesPage() {
       </section>
 
       {/* ── Disclaimer ───────────────────────────────────────────── */}
-      <section className="px-6 pb-8 bg-cream">
+      <section className="px-5 lg:px-20 pb-8 bg-ivory-dim">
         <div className="max-w-3xl mx-auto">
-          <p className="text-xs text-charcoal/40 text-center leading-relaxed">
+          <p className="text-xs text-warm-grey text-center leading-relaxed">
             Results shown are based on specific circumstances. Individual
             outcomes may vary. Past performance is not indicative of future
             results. All figures marked as placeholders are illustrative only.
@@ -87,6 +94,8 @@ export default function SuccessStoriesPage() {
           variant="dark"
         />
       </AnimatedReveal>
+
+      <Footer />
     </>
   );
 }

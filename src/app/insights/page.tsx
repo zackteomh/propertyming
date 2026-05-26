@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import Header from "@/components/Header";
+import Footer from "@/components/Footer";
 import SectionHeading from "@/components/SectionHeading";
 import AnimatedReveal from "@/components/AnimatedReveal";
 import CTASection from "@/components/CTASection";
@@ -16,15 +18,19 @@ export default function InsightsPage() {
 
   return (
     <>
-      {/* ── Hero ─────────────────────────────────────────────────── */}
-      <section className="relative py-24 md:py-32 px-6 bg-navy-900 overflow-hidden">
-        {/* Decorative blurs */}
-        <div className="absolute top-0 left-0 w-96 h-96 bg-gold-500/5 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2" />
-        <div className="absolute bottom-0 right-0 w-72 h-72 bg-gold-500/5 rounded-full blur-3xl translate-y-1/2 translate-x-1/2" />
+      <Header />
 
-        <div className="relative z-10 max-w-4xl mx-auto text-center">
+      {/* ── Hero ─────────────────────────────────────────────────── */}
+      <section className="relative pt-[72px] bg-on-surface overflow-hidden">
+        {/* Decorative blurs */}
+        <div className="absolute top-0 left-0 w-96 h-96 bg-gold/5 rounded-full blur-3xl -translate-y-1/2 -translate-x-1/2" />
+        <div className="absolute bottom-0 right-0 w-72 h-72 bg-gold/5 rounded-full blur-3xl translate-y-1/2 translate-x-1/2" />
+
+        <div className="relative z-10 container-luxury py-24 md:py-32 text-center">
           <AnimatedReveal direction="up">
-            <div className="w-12 h-1 bg-gold-500 rounded-full mx-auto mb-6" />
+            <span className="text-label-sm text-gold mb-6 block">
+              Education
+            </span>
             <h1 className="font-heading text-white mb-6 leading-tight">
               Singapore Property Insights
             </h1>
@@ -41,12 +47,13 @@ export default function InsightsPage() {
       </section>
 
       {/* ── Featured Guide ───────────────────────────────────────── */}
-      <section className="py-20 md:py-24 px-6 bg-cream">
-        <div className="max-w-7xl mx-auto">
+      <section className="section-gap bg-ivory-dim">
+        <div className="container-luxury">
           <AnimatedReveal>
             <SectionHeading
               title="Featured Guide"
               subtitle="Start here for one of our most comprehensive resources."
+              label="Recommended"
             />
           </AnimatedReveal>
 
@@ -57,21 +64,21 @@ export default function InsightsPage() {
             >
               <div className="bg-white rounded-2xl premium-shadow overflow-hidden md:flex">
                 {/* Icon area */}
-                <div className="bg-navy-900 flex items-center justify-center p-12 md:p-16 md:w-1/3">
+                <div className="bg-on-surface flex items-center justify-center p-12 md:p-16 md:w-1/3">
                   <span className="text-7xl md:text-8xl">{featuredGuide.icon}</span>
                 </div>
 
                 {/* Content */}
                 <div className="p-8 md:p-12 md:w-2/3 flex flex-col justify-center">
-                  <span className="inline-block self-start px-3 py-1 text-xs font-semibold uppercase tracking-wider text-gold-700 bg-gold-50 rounded-full mb-4">
+                  <span className="bg-ivory-mid text-on-surface rounded-full px-3 py-1 text-xs font-semibold uppercase tracking-[0.1em] inline-block self-start mb-4">
                     Featured
                   </span>
 
-                  <h3 className="font-heading text-navy-900 mb-4 group-hover:text-gold-600 transition-colors duration-200">
+                  <h3 className="font-heading text-on-surface mb-4 group-hover:text-gold transition-colors duration-200">
                     {featuredGuide.title}
                   </h3>
 
-                  <p className="text-charcoal/70 leading-relaxed mb-6 max-w-xl">
+                  <p className="text-on-surface-variant leading-relaxed mb-6 max-w-xl">
                     {featuredGuide.description}
                   </p>
 
@@ -80,23 +87,23 @@ export default function InsightsPage() {
                     {featuredGuide.topics.slice(0, 4).map((topic) => (
                       <span
                         key={topic}
-                        className="px-3 py-1 text-xs bg-navy-50 text-navy-600 rounded-full"
+                        className="px-3 py-1 text-xs bg-ivory-mid text-on-surface-variant rounded-full"
                       >
                         {topic}
                       </span>
                     ))}
                     {featuredGuide.topics.length > 4 && (
-                      <span className="px-3 py-1 text-xs bg-navy-50 text-navy-400 rounded-full">
+                      <span className="px-3 py-1 text-xs bg-ivory-mid text-warm-grey rounded-full">
                         +{featuredGuide.topics.length - 4} more
                       </span>
                     )}
                   </div>
 
                   <div className="flex items-center gap-4">
-                    <span className="text-sm text-charcoal/50">
+                    <span className="text-sm text-warm-grey">
                       {featuredGuide.readTime}
                     </span>
-                    <span className="text-sm font-semibold text-gold-600 group-hover:text-gold-500 transition-colors duration-200">
+                    <span className="text-sm font-semibold text-gold group-hover:text-gold/80 transition-colors duration-200">
                       Read Guide &rarr;
                     </span>
                   </div>
@@ -108,12 +115,13 @@ export default function InsightsPage() {
       </section>
 
       {/* ── All Guides Grid ──────────────────────────────────────── */}
-      <section className="py-20 md:py-24 px-6 bg-white">
-        <div className="max-w-7xl mx-auto">
+      <section className="section-gap bg-ivory">
+        <div className="container-luxury">
           <AnimatedReveal>
             <SectionHeading
               title="All Guides"
               subtitle="Explore our full library of property education resources."
+              label="Library"
             />
           </AnimatedReveal>
 
@@ -124,19 +132,19 @@ export default function InsightsPage() {
                   href={`/insights/${guide.slug}`}
                   className="block h-full group"
                 >
-                  <div className="h-full bg-cream rounded-xl premium-shadow overflow-hidden flex flex-col transition-transform duration-200 group-hover:-translate-y-1">
+                  <div className="h-full bg-ivory-dim rounded-xl premium-shadow overflow-hidden flex flex-col transition-transform duration-200 group-hover:-translate-y-1">
                     {/* Icon header */}
-                    <div className="bg-navy-900 flex items-center justify-center py-10">
+                    <div className="bg-on-surface flex items-center justify-center py-10">
                       <span className="text-5xl">{guide.icon}</span>
                     </div>
 
                     {/* Content */}
                     <div className="p-6 flex-1 flex flex-col">
-                      <h3 className="font-heading text-navy-900 mb-3 group-hover:text-gold-600 transition-colors duration-200 !text-lg">
+                      <h3 className="font-heading text-on-surface mb-3 group-hover:text-gold transition-colors duration-200 !text-lg">
                         {guide.title}
                       </h3>
 
-                      <p className="text-sm text-charcoal/60 leading-relaxed mb-5 flex-1">
+                      <p className="text-sm text-on-surface-variant leading-relaxed mb-5 flex-1">
                         {guide.description}
                       </p>
 
@@ -145,24 +153,24 @@ export default function InsightsPage() {
                         {guide.topics.slice(0, 3).map((topic) => (
                           <span
                             key={topic}
-                            className="px-2.5 py-0.5 text-[11px] bg-navy-50 text-navy-600 rounded-full"
+                            className="px-2.5 py-0.5 text-[11px] bg-ivory-mid text-on-surface-variant rounded-full"
                           >
                             {topic}
                           </span>
                         ))}
                         {guide.topics.length > 3 && (
-                          <span className="px-2.5 py-0.5 text-[11px] bg-navy-50 text-navy-400 rounded-full">
+                          <span className="px-2.5 py-0.5 text-[11px] bg-ivory-mid text-warm-grey rounded-full">
                             +{guide.topics.length - 3} more
                           </span>
                         )}
                       </div>
 
                       {/* Footer */}
-                      <div className="flex items-center justify-between pt-4 border-t border-navy-100">
-                        <span className="text-xs text-charcoal/50">
+                      <div className="flex items-center justify-between pt-4 border-t border-outline-light">
+                        <span className="text-xs text-warm-grey">
                           {guide.readTime}
                         </span>
-                        <span className="text-sm font-semibold text-gold-600 group-hover:text-gold-500 transition-colors duration-200">
+                        <span className="text-sm font-semibold text-gold group-hover:text-gold/80 transition-colors duration-200">
                           Read Guide &rarr;
                         </span>
                       </div>
@@ -176,15 +184,17 @@ export default function InsightsPage() {
       </section>
 
       {/* ── Why Education Matters ─────────────────────────────────── */}
-      <section className="py-20 md:py-24 px-6 bg-cream">
-        <div className="max-w-4xl mx-auto">
+      <section className="section-gap bg-ivory-dim">
+        <div className="container-luxury max-w-4xl">
           <AnimatedReveal>
             <div className="text-center mb-12">
-              <div className="w-12 h-1 bg-gold-500 rounded-full mx-auto mb-6" />
-              <h2 className="font-heading text-navy-900 mb-4">
+              <span className="text-label-sm text-gold mb-4 block">
+                Why It Matters
+              </span>
+              <h2 className="font-heading text-on-surface mb-4">
                 Why Education Matters in Property
               </h2>
-              <p className="text-lg text-charcoal/70 max-w-2xl mx-auto">
+              <p className="text-body-lg text-on-surface-variant max-w-2xl mx-auto">
                 Property is likely the largest financial commitment you will
                 make. Understanding the fundamentals helps you avoid costly
                 mistakes and seize the right opportunities.
@@ -195,13 +205,13 @@ export default function InsightsPage() {
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
             <AnimatedReveal delay={0.1}>
               <div className="bg-white rounded-xl p-8 premium-shadow text-center">
-                <div className="w-14 h-14 rounded-full bg-gold-50 flex items-center justify-center mx-auto mb-5">
-                  <span className="text-2xl text-gold-600 font-heading font-bold">1</span>
+                <div className="w-14 h-14 rounded-full bg-ivory-mid flex items-center justify-center mx-auto mb-5">
+                  <span className="text-2xl text-gold font-heading font-bold">1</span>
                 </div>
-                <h3 className="font-heading text-navy-900 mb-3 !text-lg">
+                <h3 className="font-heading text-on-surface mb-3 !text-lg">
                   Make Informed Decisions
                 </h3>
-                <p className="text-sm text-charcoal/60 leading-relaxed">
+                <p className="text-sm text-on-surface-variant leading-relaxed">
                   Understanding CPF rules, stamp duties, and loan limits ensures
                   you know your true budget and obligations before committing.
                 </p>
@@ -210,13 +220,13 @@ export default function InsightsPage() {
 
             <AnimatedReveal delay={0.2}>
               <div className="bg-white rounded-xl p-8 premium-shadow text-center">
-                <div className="w-14 h-14 rounded-full bg-gold-50 flex items-center justify-center mx-auto mb-5">
-                  <span className="text-2xl text-gold-600 font-heading font-bold">2</span>
+                <div className="w-14 h-14 rounded-full bg-ivory-mid flex items-center justify-center mx-auto mb-5">
+                  <span className="text-2xl text-gold font-heading font-bold">2</span>
                 </div>
-                <h3 className="font-heading text-navy-900 mb-3 !text-lg">
+                <h3 className="font-heading text-on-surface mb-3 !text-lg">
                   Avoid Costly Mistakes
                 </h3>
-                <p className="text-sm text-charcoal/60 leading-relaxed">
+                <p className="text-sm text-on-surface-variant leading-relaxed">
                   Many property pitfalls stem from misunderstanding regulations
                   or market dynamics. Education is the best insurance against
                   regret.
@@ -226,13 +236,13 @@ export default function InsightsPage() {
 
             <AnimatedReveal delay={0.3}>
               <div className="bg-white rounded-xl p-8 premium-shadow text-center">
-                <div className="w-14 h-14 rounded-full bg-gold-50 flex items-center justify-center mx-auto mb-5">
-                  <span className="text-2xl text-gold-600 font-heading font-bold">3</span>
+                <div className="w-14 h-14 rounded-full bg-ivory-mid flex items-center justify-center mx-auto mb-5">
+                  <span className="text-2xl text-gold font-heading font-bold">3</span>
                 </div>
-                <h3 className="font-heading text-navy-900 mb-3 !text-lg">
+                <h3 className="font-heading text-on-surface mb-3 !text-lg">
                   Plan for the Long Term
                 </h3>
-                <p className="text-sm text-charcoal/60 leading-relaxed">
+                <p className="text-sm text-on-surface-variant leading-relaxed">
                   Property decisions have ripple effects across decades.
                   Knowing how the pieces fit together helps you build a
                   sustainable asset progression strategy.
@@ -256,6 +266,8 @@ export default function InsightsPage() {
           variant="dark"
         />
       </AnimatedReveal>
+
+      <Footer />
     </>
   );
 }
